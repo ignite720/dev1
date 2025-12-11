@@ -1,0 +1,3 @@
+set(SHADERC_SKIP_TESTS ON CACHE BOOL "" FORCE)
+set(SHADERC_SKIP_EXAMPLES ON CACHE BOOL "" FORCE)
+simpl3_add_subdirectory("${CMAKE_CURRENT_LIST_DIR}/shaderc" "shaderc")

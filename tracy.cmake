@@ -1,0 +1,7 @@
+option(TRACY_ENABLE "Enable profiling" OFF)
+option(TRACY_ON_DEMAND "On-demand profiling" OFF)
+option(TRACY_ONLY_IPV4 "Tracy will only accept connections on IPv4 addresses (disable IPv6)" ON)
+simpl3_add_subdirectory("${CMAKE_CURRENT_LIST_DIR}/tracy" "TracyClient")
+if(MSVC)
+    target_compile_definitions(TracyClient PRIVATE $<$<CONFIG:Debug>:_ITERATOR_DEBUG_LEVEL=1>)
+endif()
